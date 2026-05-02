@@ -1,0 +1,377 @@
+[gd_scene format=3 uid="uid://747jnx6eq1nq"]
+
+[ext_resource type="Script" uid="uid://dbk25y51s5kr4" path="res://chords_menu.gd" id="1_e8sh0"]
+[ext_resource type="Texture2D" uid="uid://c0cpnfx2fb7n7" path="res://Assets/Menu/Background.png" id="2_iyqd6"]
+[ext_resource type="FontFile" uid="uid://j6qyklmlrtph" path="res://Assets/Fonts/Helvetica-Bold.ttf" id="3_7l11l"]
+[ext_resource type="Texture2D" uid="uid://cpj4x5fcrvjgp" path="res://Assets/Menu/Button.png" id="4_nwfxa"]
+[ext_resource type="Texture2D" uid="uid://bhwbfm5lj76cx" path="res://Assets/Menu/Button Pressed.png" id="5_2mv57"]
+[ext_resource type="FontFile" uid="uid://dvxtspb2hx23y" path="res://Assets/Fonts/helvetica-light-587ebe5a59211.ttf" id="6_plmh2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xahb4"]
+bg_color = Color(0.23529412, 0.30588236, 0.6156863, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ucr0f"]
+bg_color = Color(0.38039216, 0.85882354, 1, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u8yyd"]
+texture = ExtResource("4_nwfxa")
+texture_margin_left = 600.0
+texture_margin_right = 600.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_urmvf"]
+texture = ExtResource("5_2mv57")
+texture_margin_left = 600.0
+texture_margin_right = 600.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6it7c"]
+texture = ExtResource("4_nwfxa")
+texture_margin_left = 600.0
+texture_margin_right = 600.0
+
+[node name="Chords Menu" type="Control" unique_id=1921971254]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_e8sh0")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1286753043]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_iyqd6")
+
+[node name="XPContainer" type="MarginContainer" parent="Background" unique_id=1323610454]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = -140.0
+offset_right = 575.0
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0.5, 0)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Background/XPContainer" unique_id=973799496]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="LevelText" type="Label" parent="Background/XPContainer/VBoxContainer" unique_id=50344781]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92156863, 0.9372549, 1, 1)
+theme_override_fonts/font = ExtResource("3_7l11l")
+theme_override_font_sizes/font_size = 50
+vertical_alignment = 1
+
+[node name="XPBar" type="ProgressBar" parent="Background/XPContainer/VBoxContainer" unique_id=433712775]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92156863, 0.9372549, 1, 1)
+theme_override_fonts/font = ExtResource("3_7l11l")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/background = SubResource("StyleBoxFlat_xahb4")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ucr0f")
+
+[node name="XPText" type="Label" parent="Background/XPContainer/VBoxContainer" unique_id=1129004507]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92156863, 0.9372549, 1, 1)
+theme_override_fonts/font = ExtResource("3_7l11l")
+theme_override_font_sizes/font_size = 25
+vertical_alignment = 1
+
+[node name="MenuButton" type="Button" parent="Background" unique_id=526183899]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -920.0
+offset_top = -255.0
+offset_right = 280.0
+offset_bottom = 105.00244
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(0.4, 0.4)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/normal = SubResource("StyleBoxTexture_u8yyd")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_urmvf")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6it7c")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Background/MenuButton" unique_id=165153978]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -448.75
+offset_top = -100.00122
+offset_right = 448.74976
+offset_bottom = 99.99875
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.9137255, 0.92941177, 0.99215686, 1)
+theme_override_fonts/normal_font = ExtResource("6_plmh2")
+theme_override_font_sizes/normal_font_size = 150
+text = "MAIN MENU"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Background" unique_id=2063825914]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -850.0
+offset_top = -540.0
+offset_right = 850.0
+offset_bottom = 410.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_nwfxa")
+patch_margin_left = 286
+patch_margin_top = 181
+patch_margin_right = 397
+patch_margin_bottom = 133
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Background" unique_id=1796971250]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -600.0
+offset_top = -460.0
+offset_right = 600.0
+offset_bottom = 340.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="Background/VBoxContainer" unique_id=72022378]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92156863, 0.9372549, 1, 1)
+theme_override_fonts/font = ExtResource("3_7l11l")
+theme_override_font_sizes/font_size = 65
+text = "CHORD PROGRESSIONS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Background/VBoxContainer" unique_id=369601331]
+layout_mode = 2
+theme_override_constants/separation = 200
+alignment = 1
+
+[node name="ChordTitle" type="Label" parent="Background/VBoxContainer/HBoxContainer" unique_id=490649919]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_plmh2")
+theme_override_font_sizes/font_size = 65
+text = "KEY - C"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ChordTitle3" type="Label" parent="Background/VBoxContainer/HBoxContainer" unique_id=1676176387]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_plmh2")
+theme_override_font_sizes/font_size = 65
+text = "VI IV I V"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ChordTitle2" type="Label" parent="Background/VBoxContainer/HBoxContainer" unique_id=2051827284]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_plmh2")
+theme_override_font_sizes/font_size = 65
+text = "Em C G D"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Background/VBoxContainer" unique_id=122025962]
+layout_mode = 2
+theme_override_constants/separation = 200
+alignment = 1
+
+[node name="ChordTitle" type="Label" parent="Background/VBoxContainer/HBoxContainer2" unique_id=1284855815]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_plmh2")
+theme_override_font_sizes/font_size = 65
+text = "KEY - D"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ChordTitle3" type="Label" parent="Background/VBoxContainer/HBoxContainer2" unique_id=1337447999]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_plmh2")
+theme_override_font_sizes/font_size = 65
+text = "I V VI IV"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ChordTitle2" type="Label" parent="Background/VBoxContainer/HBoxContainer2" unique_id=410460544]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_plmh2")
+theme_override_font_sizes/font_size = 65
+text = "D Bm G A"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="Background/VBoxContainer" unique_id=1232670306]
+layout_mode = 2
+theme_override_constants/separation = 200
+alignment = 1
+
+[node name="ChordTitle" type="Label" parent="Background/VBoxContainer/HBoxContainer3" unique_id=1433267295]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_plmh2")
+theme_override_font_sizes/font_size = 65
+text = "KEY - G"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ChordTitle3" type="Label" parent="Background/VBoxContainer/HBoxContainer3" unique_id=577653729]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_plmh2")
+theme_override_font_sizes/font_size = 65
+text = "II V I I"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ChordTitle2" type="Label" parent="Background/VBoxContainer/HBoxContainer3" unique_id=2008484015]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_plmh2")
+theme_override_font_sizes/font_size = 65
+text = "Am D G G"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="Background/VBoxContainer" unique_id=1787026570]
+layout_mode = 2
+theme_override_constants/separation = 200
+alignment = 1
+
+[node name="ChordTitle" type="Label" parent="Background/VBoxContainer/HBoxContainer4" unique_id=1238902657]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_plmh2")
+theme_override_font_sizes/font_size = 65
+text = "KEY - D"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ChordTitle3" type="Label" parent="Background/VBoxContainer/HBoxContainer4" unique_id=954513941]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_plmh2")
+theme_override_font_sizes/font_size = 65
+text = "I IV V IV"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ChordTitle2" type="Label" parent="Background/VBoxContainer/HBoxContainer4" unique_id=401389189]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_plmh2")
+theme_override_font_sizes/font_size = 65
+text = "D G A G"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer5" type="HBoxContainer" parent="Background/VBoxContainer" unique_id=1682103494]
+layout_mode = 2
+theme_override_constants/separation = 200
+alignment = 1
+
+[node name="ChordTitle" type="Label" parent="Background/VBoxContainer/HBoxContainer5" unique_id=2022275473]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_plmh2")
+theme_override_font_sizes/font_size = 65
+text = "KEY - C"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ChordTitle3" type="Label" parent="Background/VBoxContainer/HBoxContainer5" unique_id=727409505]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_plmh2")
+theme_override_font_sizes/font_size = 65
+text = "VI IV I V "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ChordTitle2" type="Label" parent="Background/VBoxContainer/HBoxContainer5" unique_id=1771595570]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_plmh2")
+theme_override_font_sizes/font_size = 65
+text = "Am F C G"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer6" type="HBoxContainer" parent="Background/VBoxContainer" unique_id=1058231166]
+layout_mode = 2
+theme_override_constants/separation = 200
+alignment = 1
+
+[node name="ChordTitle" type="Label" parent="Background/VBoxContainer/HBoxContainer6" unique_id=450678510]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_plmh2")
+theme_override_font_sizes/font_size = 65
+text = "KEY - A"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ChordTitle3" type="Label" parent="Background/VBoxContainer/HBoxContainer6" unique_id=585843857]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_plmh2")
+theme_override_font_sizes/font_size = 65
+text = "I V VI IV"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ChordTitle2" type="Label" parent="Background/VBoxContainer/HBoxContainer6" unique_id=1003189742]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_plmh2")
+theme_override_font_sizes/font_size = 65
+text = "A E F#m D"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer7" type="HBoxContainer" parent="Background/VBoxContainer" unique_id=306015796]
+layout_mode = 2
+theme_override_constants/separation = 200
+alignment = 1
+
+[node name="ChordTitle" type="Label" parent="Background/VBoxContainer/HBoxContainer7" unique_id=1965076329]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_plmh2")
+theme_override_font_sizes/font_size = 65
+text = "KEY - A"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ChordTitle3" type="Label" parent="Background/VBoxContainer/HBoxContainer7" unique_id=1302793919]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_plmh2")
+theme_override_font_sizes/font_size = 65
+text = "I VI IV V"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ChordTitle2" type="Label" parent="Background/VBoxContainer/HBoxContainer7" unique_id=1561148134]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_plmh2")
+theme_override_font_sizes/font_size = 65
+text = "A F#m D E"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="Background/MenuButton" to="." method="_on_menu_button_pressed"]
