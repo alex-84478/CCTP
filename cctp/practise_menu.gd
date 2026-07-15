@@ -1,136 +1,149 @@
 extends Control
 
 var progressions = [
-	{ "key": "C", "numerals": ["I", "V", "vi", "IV"] },
-	{ "key": "G", "numerals": ["I", "vi", "IV", "V"] },
-	{ "key": "D", "numerals": ["ii", "V", "I", "I"] },
-	{ "key": "A", "numerals": ["I", "IV", "V", "IV"] }
-]
-var chord_options =  ["C", "D", "E", "F", "G", "A", "B",
-	"Am", "Bm", "Cm", "Dm", "Em", "Fm", "Gm"]
-var current_progression = []
-var current_key = ""
-var key_map = {
-	"C": {
-		"I": "C",
-		"ii": "Dm",
-		"iii": "Em",
-		"IV": "F",
-		"V": "G",
-		"vi": "Am",
-		"vii°": "Bdim"
+	{
+		"key": "C MAJOR",
+		"chords": ["C", "G", "Am", "F"],
+		"numbers": "I - V - vi - IV"
 	},
-	"G": {
-		"I": "G",
-		"ii": "Am",
-		"iii": "Bm",
-		"IV": "C",
-		"V": "D",
-		"vi": "Em",
-		"vii°": "F#dim"
+	{
+		"key": "G MAJOR",
+		"chords": ["G", "D", "Em", "C"],
+		"numbers": "I - V - vi - IV"
 	},
-	"D": {
-		"I": "D",
-		"ii": "Em",
-		"iii": "F#m",
-		"IV": "G",
-		"V": "A",
-		"vi": "Bm",
-		"vii°": "C#dim"
-	},
-	"A": {
-		"I": "A",
-		"ii": "Bm",
-		"iii": "C#m",
-		"IV": "D",
-		"V": "E",
-		"vi": "F#m",
-		"vii°": "G#dim"
+	{
+		"key": "A MINOR",
+		"chords": ["Am", "F", "C", "G"],
+		"numbers": "i - VI - III - VII"
 	}
-}
+]
+
+var chord_options = [
+	"C",
+	"G",
+	"D",
+	"Am",
+	"Em",
+	"F",
+	"A"
+]
+
+var current_progression: int = 0
+var completed_progressions = []
+var xp_popup_position: Vector2
+
+@onready var menu_button = $Background/MenuButton
+@onready var title_label = $Background/TitleLabel
+@onready var feedback_label = $Background/FeedbackLabel
+@onready var key_label = $Background/HBoxContainer/KeyLabel
+@onready var progression_label = $Background/HBoxContainer/ProgressionLabel
+@onready var check_button = $Background/CheckButton
+@onready var xp_popup = $Background/XPPopup
+
+@onready var option_1 = $Background/HBoxContainer2/OptionButton1
+@onready var option_2 = $Background/HBoxContainer2/OptionButton2
+@onready var option_3 = $Background/HBoxContainer2/OptionButton3
+@onready var option_4 = $Background/HBoxContainer2/OptionButton4
+
+@onready var level_text = $Background/XPContainer/VBoxContainer/LevelText
+@onready var xp_bar = $Background/XPContainer/VBoxContainer/XPBar
+@onready var xp_text = $Background/XPContainer/VBoxContainer/XPText
 
 func _ready():
-	_update_xp_ui()
-	setup_dropdowns()
-	pick_progression()
-	display_progression()
+	title_label.text = "CHORD PROGRESSION PRACTISE"
 
-func _update_xp_ui():
-	$Background/XPContainer/VBoxContainer/LevelText.text\
-	 = "Player Name - Level " + str(PlayerData.level)
-	$Background/XPContainer/VBoxContainer/XPBar.value = PlayerData.xp
-	$Background/XPContainer/VBoxContainer/XPBar.max_value = PlayerData.xp_to_next
-	$Background/XPContainer/VBoxContainer/XPText.text\
-	 = str(PlayerData.xp) + " / " + str(PlayerData.xp_to_next) + " XP"
+	xp_popup_position = xp_popup.position
+	xp_popup.visible = false
 
-func _add_xp(amount):
-	PlayerData.xp += amount
-	if PlayerData.xp >= PlayerData.xp_to_next:
-		PlayerData.xp -= PlayerData.xp_to_next
-		PlayerData.level += 1
-		PlayerData.xp_to_next += 50
-		_update_xp_ui()
+	menu_button.pressed.connect(open_practise_hub)
+	check_button.pressed.connect(check_progression)
 
+	setup_option_buttons()
+	update_xp_ui()
+	load_progression()
 
-func _on_menu_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://Main_Menu.tscn")
-
-func setup_dropdowns():
-	for i in range(1,5):
-		var dropdown = $HBoxContainer.get_node("OptionButton" + str(i))
-		dropdown.clear()
-		for chord in chord_options:
-			dropdown.add_item(chord)
-			
-func pick_progression():
-	var data = progressions.pick_random()
-	current_key = data["key"]
-	current_progression = data["numerals"]
-	$Background/HBoxContainer/KeyLabel.text = "Key: " + current_key
-
-func display_progression():
-	$Background/HBoxContainer/ProgressionLabel.text = " - ".join(current_progression)
-	
-func get_player_progression():
-	return [
-		$HBoxContainer/OptionButton1.get_item_text($HBoxContainer/OptionButton1.selected),
-		$HBoxContainer/OptionButton2.get_item_text($HBoxContainer/OptionButton2.selected),
-		$HBoxContainer/OptionButton3.get_item_text($HBoxContainer/OptionButton3.selected),
-		$HBoxContainer/OptionButton4.get_item_text($HBoxContainer/OptionButton4.selected)
+func setup_option_buttons():
+	var option_buttons = [
+		option_1,
+		option_2,
+		option_3,
+		option_4
 	]
-	
+
+	for option_button in option_buttons:
+		option_button.clear()
+
+		for chord in chord_options:
+			option_button.add_item(chord)
+
+func load_progression():
+	var progression = progressions[current_progression]
+
+	key_label.text = "KEY - " + progression["key"]
+	progression_label.text = progression["numbers"]
+	feedback_label.text = "Choose the correct chords for this progression."
+
+	option_1.select(0)
+	option_2.select(0)
+	option_3.select(0)
+	option_4.select(0)
+
 func check_progression():
-	var player = get_player_progression()
+	var progression = progressions[current_progression]
+	var correct_chords = progression["chords"]
 
-	var correct = true
+	var selected_chords = [
+		option_1.get_item_text(option_1.selected),
+		option_2.get_item_text(option_2.selected),
+		option_3.get_item_text(option_3.selected),
+		option_4.get_item_text(option_4.selected)
+	]
 
-	for i in range(4):
-		if player[i] != get_correct_chord(i):
-			correct = false
+	if selected_chords == correct_chords:
+		feedback_label.text = "Correct! Progression complete."
 
-	if correct:
-		$Background/FeedbackLabel.text = "CORRECT!"
-		$Background/FeedbackLabel.modulate = Color.LAWN_GREEN
-		PlayerData.add_xp(50)
-		next_progression()
+		if not completed_progressions.has(current_progression):
+			completed_progressions.append(current_progression)
+
+			PlayerData.complete_progression(current_progression)
+			PlayerData.add_xp(30)
+			update_xp_ui()
+
+			await show_xp_popup("+30 XP")
+
+		await get_tree().create_timer(0.5).timeout
+
+		current_progression += 1
+
+		if current_progression >= progressions.size():
+			current_progression = 0
+
+		load_progression()
 	else:
-		$Background/FeedbackLabel.text = "TRY AGAIN"
-		$Background/FeedbackLabel.modulate = Color.RED
+		feedback_label.text = "Not quite. Check the chord order and try again."
 
-		$ResetTimer.start()
-		
-func get_correct_chord(index):
-	return key_map[current_key][current_progression[index]]
-	
-func _on_check_button_pressed():
-	check_progression()
-	
+func update_xp_ui():
+	level_text.text = PlayerData.player_name + " - Level " + str(PlayerData.level)
+	xp_bar.max_value = PlayerData.xp_to_next
+	xp_bar.value = PlayerData.xp
+	xp_text.text = str(PlayerData.xp) + " / " + str(PlayerData.xp_to_next) + " XP"
 
-func _on_reset_timer_timeout():
-	display_progression()
-	$Background/FeedbackLabel.text = ""
+func show_xp_popup(text: String):
+	xp_popup.text = text
+	xp_popup.position = xp_popup_position
+	xp_popup.visible = true
+	xp_popup.modulate.a = 1.0
 
-func next_progression():
-	pick_progression()
-	display_progression()
-	$Background/FeedbackLabel.text = ""
+	var tween = create_tween()
+
+	tween.tween_property(xp_popup, "position", xp_popup_position + Vector2(0, -40), 0.5)
+	tween.tween_interval(0.3)
+	tween.tween_property(xp_popup, "modulate:a", 0.0, 0.3)
+
+	await tween.finished
+
+	xp_popup.visible = false
+	xp_popup.position = xp_popup_position
+
+func open_practise_hub():
+	get_tree().change_scene_to_file("res://Practise_Hub.tscn")

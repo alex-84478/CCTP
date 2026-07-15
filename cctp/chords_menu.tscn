@@ -146,231 +146,123 @@ patch_margin_top = 181
 patch_margin_right = 397
 patch_margin_bottom = 133
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Background" unique_id=1796971250]
+[node name="TitleLabel" type="Label" parent="Background" unique_id=72022378]
+layout_mode = 0
+offset_left = 360.0
+offset_top = 70.345
+offset_right = 1560.0
+offset_bottom = 127.345085
+theme_override_colors/font_color = Color(0.92156863, 0.9372549, 1, 1)
+theme_override_fonts/font = ExtResource("3_7l11l")
+theme_override_font_sizes/font_size = 56
+text = "CHORD TRAINING"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ChordList" type="VBoxContainer" parent="Background" unique_id=1796971250]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 200.0
+offset_top = -300.0
+offset_right = 700.0
+offset_bottom = 300.0
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_constants/separation = 20
+
+[node name="CButton" type="Button" parent="Background/ChordList" unique_id=183122420]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_7l11l")
+theme_override_font_sizes/font_size = 54
+text = "C MAJOR"
+
+[node name="GButton" type="Button" parent="Background/ChordList" unique_id=332139213]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_7l11l")
+theme_override_font_sizes/font_size = 54
+text = "G MAJOR"
+
+[node name="DButton" type="Button" parent="Background/ChordList" unique_id=1640842294]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_7l11l")
+theme_override_font_sizes/font_size = 54
+text = "D MAJOR"
+
+[node name="AmButton" type="Button" parent="Background/ChordList" unique_id=806224069]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_7l11l")
+theme_override_font_sizes/font_size = 54
+text = "A MINOR"
+
+[node name="EmButton" type="Button" parent="Background/ChordList" unique_id=317358901]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_7l11l")
+theme_override_font_sizes/font_size = 54
+text = "E MINOR"
+
+[node name="FButton" type="Button" parent="Background/ChordList" unique_id=2076313090]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_7l11l")
+theme_override_font_sizes/font_size = 54
+text = "F MAJOR"
+
+[node name="AButton" type="Button" parent="Background/ChordList" unique_id=1445463669]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_7l11l")
+theme_override_font_sizes/font_size = 54
+text = "A MAJOR"
+
+[node name="LearningPanel" type="PanelContainer" parent="Background" unique_id=856875443]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -600.0
-offset_top = -460.0
-offset_right = 600.0
-offset_bottom = 340.0
+offset_left = 140.0
+offset_top = 17.5
+offset_right = 680.0
+offset_bottom = 82.5
 grow_horizontal = 2
 grow_vertical = 2
-pivot_offset_ratio = Vector2(0.5, 0.5)
-theme_override_constants/separation = 20
+scale = Vector2(0.8, 0.8)
 
-[node name="Label" type="Label" parent="Background/VBoxContainer" unique_id=72022378]
+[node name="HBoxContainer" type="HBoxContainer" parent="Background/LearningPanel" unique_id=1254608759]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.92156863, 0.9372549, 1, 1)
+theme_override_constants/separation = 40
+
+[node name="ChordDiagram" type="TextureRect" parent="Background/LearningPanel/HBoxContainer" unique_id=175121611]
+layout_mode = 2
+
+[node name="InfoContainer" type="VBoxContainer" parent="Background/LearningPanel/HBoxContainer" unique_id=153194972]
+layout_mode = 2
+
+[node name="ChordTitle" type="Label" parent="Background/LearningPanel/HBoxContainer/InfoContainer" unique_id=1407871720]
+layout_mode = 2
+
+[node name="FeedbackLabel" type="Label" parent="Background/LearningPanel/HBoxContainer/InfoContainer" unique_id=968778404]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_plmh2")
+theme_override_font_sizes/font_size = 30
+autowrap_mode = 3
+
+[node name="XPPopup" type="Label" parent="Background" unique_id=346627186]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -255.0
+offset_right = 375.0
+offset_bottom = -70.000244
+grow_vertical = 0
+pivot_offset_ratio = Vector2(5, 0.5)
+theme_override_colors/font_color = Color(1.1364014, 0.9592579, 0, 1)
 theme_override_fonts/font = ExtResource("3_7l11l")
-theme_override_font_sizes/font_size = 65
-text = "CHORD PROGRESSIONS"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Background/VBoxContainer" unique_id=369601331]
-layout_mode = 2
-theme_override_constants/separation = 200
-alignment = 1
-
-[node name="ChordTitle" type="Label" parent="Background/VBoxContainer/HBoxContainer" unique_id=490649919]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("6_plmh2")
-theme_override_font_sizes/font_size = 65
-text = "KEY - C"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="ChordTitle3" type="Label" parent="Background/VBoxContainer/HBoxContainer" unique_id=1676176387]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("6_plmh2")
-theme_override_font_sizes/font_size = 65
-text = "VI IV I V"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="ChordTitle2" type="Label" parent="Background/VBoxContainer/HBoxContainer" unique_id=2051827284]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("6_plmh2")
-theme_override_font_sizes/font_size = 65
-text = "Em C G D"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="HBoxContainer2" type="HBoxContainer" parent="Background/VBoxContainer" unique_id=122025962]
-layout_mode = 2
-theme_override_constants/separation = 200
-alignment = 1
-
-[node name="ChordTitle" type="Label" parent="Background/VBoxContainer/HBoxContainer2" unique_id=1284855815]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("6_plmh2")
-theme_override_font_sizes/font_size = 65
-text = "KEY - D"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="ChordTitle3" type="Label" parent="Background/VBoxContainer/HBoxContainer2" unique_id=1337447999]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("6_plmh2")
-theme_override_font_sizes/font_size = 65
-text = "I V VI IV"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="ChordTitle2" type="Label" parent="Background/VBoxContainer/HBoxContainer2" unique_id=410460544]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("6_plmh2")
-theme_override_font_sizes/font_size = 65
-text = "D Bm G A"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="HBoxContainer3" type="HBoxContainer" parent="Background/VBoxContainer" unique_id=1232670306]
-layout_mode = 2
-theme_override_constants/separation = 200
-alignment = 1
-
-[node name="ChordTitle" type="Label" parent="Background/VBoxContainer/HBoxContainer3" unique_id=1433267295]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("6_plmh2")
-theme_override_font_sizes/font_size = 65
-text = "KEY - G"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="ChordTitle3" type="Label" parent="Background/VBoxContainer/HBoxContainer3" unique_id=577653729]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("6_plmh2")
-theme_override_font_sizes/font_size = 65
-text = "II V I I"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="ChordTitle2" type="Label" parent="Background/VBoxContainer/HBoxContainer3" unique_id=2008484015]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("6_plmh2")
-theme_override_font_sizes/font_size = 65
-text = "Am D G G"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="HBoxContainer4" type="HBoxContainer" parent="Background/VBoxContainer" unique_id=1787026570]
-layout_mode = 2
-theme_override_constants/separation = 200
-alignment = 1
-
-[node name="ChordTitle" type="Label" parent="Background/VBoxContainer/HBoxContainer4" unique_id=1238902657]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("6_plmh2")
-theme_override_font_sizes/font_size = 65
-text = "KEY - D"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="ChordTitle3" type="Label" parent="Background/VBoxContainer/HBoxContainer4" unique_id=954513941]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("6_plmh2")
-theme_override_font_sizes/font_size = 65
-text = "I IV V IV"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="ChordTitle2" type="Label" parent="Background/VBoxContainer/HBoxContainer4" unique_id=401389189]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("6_plmh2")
-theme_override_font_sizes/font_size = 65
-text = "D G A G"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="HBoxContainer5" type="HBoxContainer" parent="Background/VBoxContainer" unique_id=1682103494]
-layout_mode = 2
-theme_override_constants/separation = 200
-alignment = 1
-
-[node name="ChordTitle" type="Label" parent="Background/VBoxContainer/HBoxContainer5" unique_id=2022275473]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("6_plmh2")
-theme_override_font_sizes/font_size = 65
-text = "KEY - C"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="ChordTitle3" type="Label" parent="Background/VBoxContainer/HBoxContainer5" unique_id=727409505]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("6_plmh2")
-theme_override_font_sizes/font_size = 65
-text = "VI IV I V "
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="ChordTitle2" type="Label" parent="Background/VBoxContainer/HBoxContainer5" unique_id=1771595570]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("6_plmh2")
-theme_override_font_sizes/font_size = 65
-text = "Am F C G"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="HBoxContainer6" type="HBoxContainer" parent="Background/VBoxContainer" unique_id=1058231166]
-layout_mode = 2
-theme_override_constants/separation = 200
-alignment = 1
-
-[node name="ChordTitle" type="Label" parent="Background/VBoxContainer/HBoxContainer6" unique_id=450678510]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("6_plmh2")
-theme_override_font_sizes/font_size = 65
-text = "KEY - A"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="ChordTitle3" type="Label" parent="Background/VBoxContainer/HBoxContainer6" unique_id=585843857]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("6_plmh2")
-theme_override_font_sizes/font_size = 65
-text = "I V VI IV"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="ChordTitle2" type="Label" parent="Background/VBoxContainer/HBoxContainer6" unique_id=1003189742]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("6_plmh2")
-theme_override_font_sizes/font_size = 65
-text = "A E F#m D"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="HBoxContainer7" type="HBoxContainer" parent="Background/VBoxContainer" unique_id=306015796]
-layout_mode = 2
-theme_override_constants/separation = 200
-alignment = 1
-
-[node name="ChordTitle" type="Label" parent="Background/VBoxContainer/HBoxContainer7" unique_id=1965076329]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("6_plmh2")
-theme_override_font_sizes/font_size = 65
-text = "KEY - A"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="ChordTitle3" type="Label" parent="Background/VBoxContainer/HBoxContainer7" unique_id=1302793919]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("6_plmh2")
-theme_override_font_sizes/font_size = 65
-text = "I VI IV V"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="ChordTitle2" type="Label" parent="Background/VBoxContainer/HBoxContainer7" unique_id=1561148134]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("6_plmh2")
-theme_override_font_sizes/font_size = 65
-text = "A F#m D E"
+theme_override_font_sizes/font_size = 60
 horizontal_alignment = 1
 vertical_alignment = 1
 

@@ -1,0 +1,237 @@
+[gd_scene format=3 uid="uid://b1spfrhry1jse"]
+
+[ext_resource type="Script" uid="uid://6can0bw5lhfk" path="res://free_practise.gd" id="1_85vqs"]
+[ext_resource type="Texture2D" uid="uid://c0cpnfx2fb7n7" path="res://Assets/Menu/Background.png" id="1_vemtw"]
+[ext_resource type="FontFile" uid="uid://j6qyklmlrtph" path="res://Assets/Fonts/Helvetica-Bold.ttf" id="2_85vqs"]
+[ext_resource type="Texture2D" uid="uid://cpj4x5fcrvjgp" path="res://Assets/Menu/Button.png" id="3_vaoii"]
+[ext_resource type="Texture2D" uid="uid://bhwbfm5lj76cx" path="res://Assets/Menu/Button Pressed.png" id="4_85gy1"]
+[ext_resource type="FontFile" uid="uid://dvxtspb2hx23y" path="res://Assets/Fonts/helvetica-light-587ebe5a59211.ttf" id="5_svrgd"]
+[ext_resource type="Texture2D" uid="uid://dwa1d5tah17n7" path="res://Assets/Strings/HighE String.png" id="6_tweii"]
+[ext_resource type="Texture2D" uid="uid://be8qxru4cgnu4" path="res://Assets/Strings/B String.png" id="7_js1gb"]
+[ext_resource type="Texture2D" uid="uid://dreh1sm8gk42j" path="res://Assets/Strings/G String.png" id="8_ecppx"]
+[ext_resource type="Texture2D" uid="uid://bccc4sydecxum" path="res://Assets/Strings/D String.png" id="9_cjgft"]
+[ext_resource type="Texture2D" uid="uid://ren1771l3t6i" path="res://Assets/Strings/A String.png" id="10_se48p"]
+[ext_resource type="Texture2D" uid="uid://c31e7y3koqy0s" path="res://Assets/Strings/LowE String.png" id="11_c2nxp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hdrys"]
+bg_color = Color(0.23529412, 0.30588236, 0.6156863, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qtb7n"]
+bg_color = Color(0.38039216, 0.85882354, 1, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_a5gxc"]
+texture = ExtResource("3_vaoii")
+texture_margin_left = 600.0
+texture_margin_right = 600.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_f1wqh"]
+texture = ExtResource("4_85gy1")
+texture_margin_left = 600.0
+texture_margin_right = 600.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_furjm"]
+texture = ExtResource("3_vaoii")
+texture_margin_left = 600.0
+texture_margin_right = 600.0
+
+[node name="Free Practise" type="Control" unique_id=826183866]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_85vqs")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1425843680]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_vemtw")
+
+[node name="XPContainer" type="MarginContainer" parent="Background" unique_id=835288843]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = -140.0
+offset_right = 575.0
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0.5, 0)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Background/XPContainer" unique_id=1336462093]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="LevelText" type="Label" parent="Background/XPContainer/VBoxContainer" unique_id=1800404788]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92156863, 0.9372549, 1, 1)
+theme_override_fonts/font = ExtResource("2_85vqs")
+theme_override_font_sizes/font_size = 50
+vertical_alignment = 1
+
+[node name="XPBar" type="ProgressBar" parent="Background/XPContainer/VBoxContainer" unique_id=800972821]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92156863, 0.9372549, 1, 1)
+theme_override_fonts/font = ExtResource("2_85vqs")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/background = SubResource("StyleBoxFlat_hdrys")
+theme_override_styles/fill = SubResource("StyleBoxFlat_qtb7n")
+
+[node name="XPText" type="Label" parent="Background/XPContainer/VBoxContainer" unique_id=1479233389]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92156863, 0.9372549, 1, 1)
+theme_override_fonts/font = ExtResource("2_85vqs")
+theme_override_font_sizes/font_size = 25
+vertical_alignment = 1
+
+[node name="MenuButton" type="Button" parent="Background" unique_id=1554077561]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -920.0
+offset_top = -255.0
+offset_right = 280.0
+offset_bottom = 105.00244
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(0.4, 0.4)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/normal = SubResource("StyleBoxTexture_a5gxc")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_f1wqh")
+theme_override_styles/hover = SubResource("StyleBoxTexture_furjm")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Background/MenuButton" unique_id=1620187055]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -448.75
+offset_top = -100.00122
+offset_right = 448.74976
+offset_bottom = 99.99875
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.9137255, 0.92941177, 0.99215686, 1)
+theme_override_fonts/normal_font = ExtResource("5_svrgd")
+theme_override_font_sizes/normal_font_size = 150
+text = "MAIN MENU"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Strings" type="VBoxContainer" parent="Background" unique_id=539224948]
+layout_mode = 1
+offset_left = 160.0
+offset_top = 225.0
+offset_right = 1760.0
+offset_bottom = 799.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_constants/separation = 100
+
+[node name="String6" type="TextureRect" parent="Background/Strings" unique_id=581862381]
+layout_mode = 2
+
+[node name="Visual" type="TextureRect" parent="Background/Strings/String6" unique_id=9543520]
+layout_mode = 0
+texture = ExtResource("6_tweii")
+
+[node name="String5" type="TextureRect" parent="Background/Strings" unique_id=552930959]
+layout_mode = 2
+
+[node name="Visual" type="TextureRect" parent="Background/Strings/String5" unique_id=1281377605]
+layout_mode = 0
+texture = ExtResource("7_js1gb")
+
+[node name="String4" type="TextureRect" parent="Background/Strings" unique_id=1852428906]
+layout_mode = 2
+
+[node name="Visual" type="TextureRect" parent="Background/Strings/String4" unique_id=498642067]
+layout_mode = 0
+texture = ExtResource("8_ecppx")
+
+[node name="String3" type="TextureRect" parent="Background/Strings" unique_id=1578971194]
+layout_mode = 2
+
+[node name="Visual" type="TextureRect" parent="Background/Strings/String3" unique_id=2134635469]
+layout_mode = 0
+texture = ExtResource("9_cjgft")
+
+[node name="String2" type="TextureRect" parent="Background/Strings" unique_id=1682693852]
+layout_mode = 2
+
+[node name="Visual" type="TextureRect" parent="Background/Strings/String2" unique_id=287857714]
+layout_mode = 0
+texture = ExtResource("10_se48p")
+
+[node name="String1" type="TextureRect" parent="Background/Strings" unique_id=1361366704]
+layout_mode = 2
+
+[node name="Visual" type="TextureRect" parent="Background/Strings/String1" unique_id=129284305]
+layout_mode = 0
+texture = ExtResource("11_c2nxp")
+
+[node name="FeedbackLabel" type="RichTextLabel" parent="Background" unique_id=481676916]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -750.0
+offset_top = 60.0
+offset_right = 750.0
+offset_bottom = 210.0
+grow_horizontal = 2
+theme_override_colors/default_color = Color(0.92156863, 0.9372549, 1, 1)
+theme_override_fonts/normal_font = ExtResource("2_85vqs")
+theme_override_font_sizes/normal_font_size = 46
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="XPPopup" type="Label" parent="Background" unique_id=1203155620]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -255.0
+offset_right = 375.0
+offset_bottom = -70.000244
+grow_vertical = 0
+pivot_offset_ratio = Vector2(5, 0.5)
+theme_override_colors/font_color = Color(1.1364014, 0.9592579, 0, 1)
+theme_override_fonts/font = ExtResource("2_85vqs")
+theme_override_font_sizes/font_size = 60
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TitleLabel" type="Label" parent="Background" unique_id=722304819]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -495.0
+offset_top = 20.0
+offset_right = 495.00024
+offset_bottom = 131.00024
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.92156863, 0.9372549, 1, 1)
+theme_override_fonts/font = ExtResource("2_85vqs")
+theme_override_font_sizes/font_size = 110
+text = "FREE PRACTISE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AudioPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1958879986]

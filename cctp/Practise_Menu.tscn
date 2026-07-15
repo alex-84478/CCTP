@@ -128,20 +128,19 @@ text = "MAIN MENU"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Label" type="Label" parent="Background" unique_id=573692124]
+[node name="TitleLabel" type="Label" parent="Background" unique_id=573692124]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -495.0
-offset_top = 200.0
-offset_right = 495.0
-offset_bottom = 311.00006
+offset_left = -742.5
+offset_top = 20.0
+offset_right = 742.5
+offset_bottom = 131.00008
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0.92156863, 0.9372549, 1, 1)
 theme_override_fonts/font = ExtResource("3_qhyx0")
 theme_override_font_sizes/font_size = 110
-text = "CHORD PRACTISE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -153,14 +152,14 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -0.5
-offset_top = -510.0
+offset_top = -400.0
 offset_right = 0.5
-offset_bottom = -369.0
+offset_bottom = -259.00018
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.92156863, 0.9372549, 1, 1)
-theme_override_fonts/font = ExtResource("3_qhyx0")
-theme_override_font_sizes/font_size = 140
+theme_override_fonts/font = ExtResource("6_jpmir")
+theme_override_font_sizes/font_size = 72
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -184,7 +183,7 @@ alignment = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(0.92156863, 0.9372549, 1, 1)
 theme_override_fonts/font = ExtResource("3_qhyx0")
-theme_override_font_sizes/font_size = 140
+theme_override_font_sizes/font_size = 90
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -192,7 +191,7 @@ vertical_alignment = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(0.92156863, 0.9372549, 1, 1)
 theme_override_fonts/font = ExtResource("3_qhyx0")
-theme_override_font_sizes/font_size = 140
+theme_override_font_sizes/font_size = 90
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -235,7 +234,7 @@ text = "CHECK"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=2048463516]
+[node name="HBoxContainer2" type="HBoxContainer" parent="Background" unique_id=2048463516]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -252,25 +251,42 @@ scale = Vector2(2, 2)
 pivot_offset_ratio = Vector2(0.5, 0.5)
 theme_override_constants/separation = 100
 
-[node name="OptionButton1" type="OptionButton" parent="HBoxContainer" unique_id=1266303102]
+[node name="OptionButton1" type="OptionButton" parent="Background/HBoxContainer2" unique_id=1266303102]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_qhyx0")
 theme_override_font_sizes/font_size = 60
 
-[node name="OptionButton2" type="OptionButton" parent="HBoxContainer" unique_id=884686954]
+[node name="OptionButton2" type="OptionButton" parent="Background/HBoxContainer2" unique_id=884686954]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_qhyx0")
 theme_override_font_sizes/font_size = 60
 
-[node name="OptionButton3" type="OptionButton" parent="HBoxContainer" unique_id=1332399363]
+[node name="OptionButton3" type="OptionButton" parent="Background/HBoxContainer2" unique_id=1332399363]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_qhyx0")
 theme_override_font_sizes/font_size = 60
 
-[node name="OptionButton4" type="OptionButton" parent="HBoxContainer" unique_id=1336705112]
+[node name="OptionButton4" type="OptionButton" parent="Background/HBoxContainer2" unique_id=1336705112]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_qhyx0")
 theme_override_font_sizes/font_size = 60
+
+[node name="XPPopup" type="Label" parent="Background" unique_id=944436706]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -255.0
+offset_right = 375.0
+offset_bottom = -70.000244
+grow_vertical = 0
+pivot_offset_ratio = Vector2(5, 0.5)
+theme_override_colors/font_color = Color(1.1364014, 0.9592579, 0, 1)
+theme_override_fonts/font = ExtResource("3_qhyx0")
+theme_override_font_sizes/font_size = 60
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="ResetTimer" type="Timer" parent="." unique_id=1486871409]
 

@@ -1,0 +1,333 @@
+[gd_scene format=3 uid="uid://0e2krcnf4yro"]
+
+[ext_resource type="Texture2D" uid="uid://c0cpnfx2fb7n7" path="res://Assets/Menu/Background.png" id="1_162qd"]
+[ext_resource type="Script" uid="uid://bcf56156wehjf" path="res://chord_quiz.gd" id="1_yesok"]
+[ext_resource type="FontFile" uid="uid://j6qyklmlrtph" path="res://Assets/Fonts/Helvetica-Bold.ttf" id="2_mlu1j"]
+[ext_resource type="Texture2D" uid="uid://cpj4x5fcrvjgp" path="res://Assets/Menu/Button.png" id="3_yesok"]
+[ext_resource type="Texture2D" uid="uid://bhwbfm5lj76cx" path="res://Assets/Menu/Button Pressed.png" id="4_3ygsq"]
+[ext_resource type="FontFile" uid="uid://dvxtspb2hx23y" path="res://Assets/Fonts/helvetica-light-587ebe5a59211.ttf" id="5_iod6m"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nxr1u"]
+bg_color = Color(0.23529412, 0.30588236, 0.6156863, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7fqga"]
+bg_color = Color(0.38039216, 0.85882354, 1, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0cfnl"]
+texture = ExtResource("3_yesok")
+texture_margin_left = 600.0
+texture_margin_right = 600.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xsi6x"]
+texture = ExtResource("4_3ygsq")
+texture_margin_left = 600.0
+texture_margin_right = 600.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tfgi0"]
+texture = ExtResource("3_yesok")
+texture_margin_left = 600.0
+texture_margin_right = 600.0
+
+[node name="Chord Quiz" type="Control" unique_id=484383393]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yesok")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1677184391]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_162qd")
+
+[node name="XPContainer" type="MarginContainer" parent="Background" unique_id=23070213]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = -140.0
+offset_right = 575.0
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0.5, 0)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Background/XPContainer" unique_id=887679748]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="LevelText" type="Label" parent="Background/XPContainer/VBoxContainer" unique_id=776945805]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92156863, 0.9372549, 1, 1)
+theme_override_fonts/font = ExtResource("2_mlu1j")
+theme_override_font_sizes/font_size = 50
+vertical_alignment = 1
+
+[node name="XPBar" type="ProgressBar" parent="Background/XPContainer/VBoxContainer" unique_id=863507854]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92156863, 0.9372549, 1, 1)
+theme_override_fonts/font = ExtResource("2_mlu1j")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/background = SubResource("StyleBoxFlat_nxr1u")
+theme_override_styles/fill = SubResource("StyleBoxFlat_7fqga")
+
+[node name="XPText" type="Label" parent="Background/XPContainer/VBoxContainer" unique_id=1397283766]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92156863, 0.9372549, 1, 1)
+theme_override_fonts/font = ExtResource("2_mlu1j")
+theme_override_font_sizes/font_size = 25
+vertical_alignment = 1
+
+[node name="MenuButton" type="Button" parent="Background" unique_id=1600739630]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -920.0
+offset_top = -255.0
+offset_right = 280.0
+offset_bottom = 105.00244
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(0.4, 0.4)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/normal = SubResource("StyleBoxTexture_0cfnl")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_xsi6x")
+theme_override_styles/hover = SubResource("StyleBoxTexture_tfgi0")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Background/MenuButton" unique_id=1742525158]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -448.75
+offset_top = -100.00122
+offset_right = 448.74976
+offset_bottom = 99.99875
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.9137255, 0.92941177, 0.99215686, 1)
+theme_override_fonts/normal_font = ExtResource("5_iod6m")
+theme_override_font_sizes/normal_font_size = 150
+text = "MAIN MENU"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TitleLabel" type="Label" parent="Background" unique_id=1796096738]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -495.0
+offset_top = 20.0
+offset_right = 495.00024
+offset_bottom = 131.00024
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.92156863, 0.9372549, 1, 1)
+theme_override_fonts/font = ExtResource("2_mlu1j")
+theme_override_font_sizes/font_size = 110
+text = "CHORD QUIZ"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="QuestionLabel" type="Label" parent="Background" unique_id=1997688470]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -1180.0
+offset_top = -240.0
+offset_right = -230.0
+offset_bottom = -129.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.92156863, 0.9372549, 1, 1)
+theme_override_fonts/font = ExtResource("2_mlu1j")
+theme_override_font_sizes/font_size = 80
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ChordDiagram" type="TextureRect" parent="Background" unique_id=1082068546]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 60.0
+offset_top = -480.0
+offset_right = 644.0
+offset_bottom = 230.0
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="AnswerContainer" type="HBoxContainer" parent="Background" unique_id=1690023837]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1458.0
+offset_top = 135.0
+offset_right = 1458.0
+offset_bottom = 419.0003
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.6, 0.6)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_constants/separation = 60
+alignment = 1
+
+[node name="Answer1" type="TextureButton" parent="Background/AnswerContainer" unique_id=2001501324]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("3_yesok")
+texture_pressed = ExtResource("4_3ygsq")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Background/AnswerContainer/Answer1" unique_id=1289453055]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 40.0
+offset_right = 400.0
+offset_bottom = 240.0
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.92156863, 0.9372549, 1, 1)
+theme_override_fonts/normal_font = ExtResource("5_iod6m")
+theme_override_font_sizes/normal_font_size = 72
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Answer2" type="TextureButton" parent="Background/AnswerContainer" unique_id=248354022]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("3_yesok")
+texture_pressed = ExtResource("4_3ygsq")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Background/AnswerContainer/Answer2" unique_id=283488304]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 40.0
+offset_right = 400.0
+offset_bottom = 240.0
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.92156863, 0.9372549, 1, 1)
+theme_override_fonts/normal_font = ExtResource("5_iod6m")
+theme_override_font_sizes/normal_font_size = 72
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Answer3" type="TextureButton" parent="Background/AnswerContainer" unique_id=466421823]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("3_yesok")
+texture_pressed = ExtResource("4_3ygsq")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Background/AnswerContainer/Answer3" unique_id=1873938156]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 40.0
+offset_right = 400.0
+offset_bottom = 240.0
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.92156863, 0.9372549, 1, 1)
+theme_override_fonts/normal_font = ExtResource("5_iod6m")
+theme_override_font_sizes/normal_font_size = 72
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Answer4" type="TextureButton" parent="Background/AnswerContainer" unique_id=1909609774]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("3_yesok")
+texture_pressed = ExtResource("4_3ygsq")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Background/AnswerContainer/Answer4" unique_id=811320590]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 40.0
+offset_right = 400.0
+offset_bottom = 240.0
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.92156863, 0.9372549, 1, 1)
+theme_override_fonts/normal_font = ExtResource("5_iod6m")
+theme_override_font_sizes/normal_font_size = 72
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FeedbackLabel" type="Label" parent="Background" unique_id=451590482]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -1180.0
+offset_top = -140.0
+offset_right = -230.0
+offset_bottom = 59.999878
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.92156863, 0.9372549, 1, 1)
+theme_override_fonts/font = ExtResource("5_iod6m")
+theme_override_font_sizes/font_size = 72
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="XPPopup" type="Label" parent="Background" unique_id=1559980949]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -255.0
+offset_right = 375.0
+offset_bottom = -70.000244
+grow_vertical = 0
+pivot_offset_ratio = Vector2(5, 0.5)
+theme_override_colors/font_color = Color(1.1364014, 0.9592579, 0, 1)
+theme_override_fonts/font = ExtResource("2_mlu1j")
+theme_override_font_sizes/font_size = 60
+horizontal_alignment = 1
+vertical_alignment = 1

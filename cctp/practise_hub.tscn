@@ -1,0 +1,241 @@
+[gd_scene format=3 uid="uid://jgye6ejeaffj"]
+
+[ext_resource type="Script" uid="uid://hhgyp6co4as4" path="res://practise_hub.gd" id="1_wwpa6"]
+[ext_resource type="Texture2D" uid="uid://c0cpnfx2fb7n7" path="res://Assets/Menu/Background.png" id="2_3qx8a"]
+[ext_resource type="FontFile" uid="uid://j6qyklmlrtph" path="res://Assets/Fonts/Helvetica-Bold.ttf" id="3_g7icv"]
+[ext_resource type="Texture2D" uid="uid://cpj4x5fcrvjgp" path="res://Assets/Menu/Button.png" id="4_s7cqv"]
+[ext_resource type="Texture2D" uid="uid://bhwbfm5lj76cx" path="res://Assets/Menu/Button Pressed.png" id="5_dsl87"]
+[ext_resource type="FontFile" uid="uid://dvxtspb2hx23y" path="res://Assets/Fonts/helvetica-light-587ebe5a59211.ttf" id="6_jma8o"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_30x3d"]
+bg_color = Color(0.23529412, 0.30588236, 0.6156863, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3gbxp"]
+bg_color = Color(0.38039216, 0.85882354, 1, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_c1hd7"]
+texture = ExtResource("4_s7cqv")
+texture_margin_left = 600.0
+texture_margin_right = 600.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lyrc1"]
+texture = ExtResource("5_dsl87")
+texture_margin_left = 600.0
+texture_margin_right = 600.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_evd13"]
+texture = ExtResource("4_s7cqv")
+texture_margin_left = 600.0
+texture_margin_right = 600.0
+
+[node name="Practise Hub" type="Control" unique_id=2147293757]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wwpa6")
+
+[node name="Background" type="TextureRect" parent="." unique_id=488268302]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_3qx8a")
+
+[node name="XPContainer" type="MarginContainer" parent="Background" unique_id=1477322699]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = -140.0
+offset_right = 575.0
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0.5, 0)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Background/XPContainer" unique_id=184850374]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="LevelText" type="Label" parent="Background/XPContainer/VBoxContainer" unique_id=487072273]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92156863, 0.9372549, 1, 1)
+theme_override_fonts/font = ExtResource("3_g7icv")
+theme_override_font_sizes/font_size = 50
+vertical_alignment = 1
+
+[node name="XPBar" type="ProgressBar" parent="Background/XPContainer/VBoxContainer" unique_id=855524933]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92156863, 0.9372549, 1, 1)
+theme_override_fonts/font = ExtResource("3_g7icv")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/background = SubResource("StyleBoxFlat_30x3d")
+theme_override_styles/fill = SubResource("StyleBoxFlat_3gbxp")
+
+[node name="XPText" type="Label" parent="Background/XPContainer/VBoxContainer" unique_id=526322276]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92156863, 0.9372549, 1, 1)
+theme_override_fonts/font = ExtResource("3_g7icv")
+theme_override_font_sizes/font_size = 25
+vertical_alignment = 1
+
+[node name="MenuButton" type="Button" parent="Background" unique_id=1000670211]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -920.0
+offset_top = -255.0
+offset_right = 280.0
+offset_bottom = 105.00244
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(0.4, 0.4)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/normal = SubResource("StyleBoxTexture_c1hd7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_lyrc1")
+theme_override_styles/hover = SubResource("StyleBoxTexture_evd13")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Background/MenuButton" unique_id=13011801]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -448.75
+offset_top = -100.00122
+offset_right = 448.74976
+offset_bottom = 99.99875
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.9137255, 0.92941177, 0.99215686, 1)
+theme_override_fonts/normal_font = ExtResource("6_jma8o")
+theme_override_font_sizes/normal_font_size = 150
+text = "MAIN MENU"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TitleLabel" type="Label" parent="Background" unique_id=1033468737]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -495.0
+offset_top = 300.0
+offset_right = 495.00024
+offset_bottom = 411.0002
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.92156863, 0.9372549, 1, 1)
+theme_override_fonts/font = ExtResource("3_g7icv")
+theme_override_font_sizes/font_size = 110
+text = "PRACTISE HUB"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Background" unique_id=297966544]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1086.0
+offset_top = -142.0
+offset_right = 1086.0
+offset_bottom = 142.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_constants/separation = 60
+alignment = 1
+
+[node name="ChordQuizButton" type="TextureButton" parent="Background/HBoxContainer" unique_id=1867265597]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("4_s7cqv")
+texture_pressed = ExtResource("5_dsl87")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Background/HBoxContainer/ChordQuizButton" unique_id=133284545]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 40.0
+offset_right = 400.0
+offset_bottom = 240.0
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.92156863, 0.9372549, 1, 1)
+theme_override_fonts/normal_font = ExtResource("6_jma8o")
+theme_override_font_sizes/normal_font_size = 72
+text = "CHORD QUIZ"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ProgressionButton" type="TextureButton" parent="Background/HBoxContainer" unique_id=2021338289]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("4_s7cqv")
+texture_pressed = ExtResource("5_dsl87")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Background/HBoxContainer/ProgressionButton" unique_id=1889767727]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 40.0
+offset_right = 400.0
+offset_bottom = 240.0
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.92156863, 0.9372549, 1, 1)
+theme_override_fonts/normal_font = ExtResource("6_jma8o")
+theme_override_font_sizes/normal_font_size = 72
+text = "CHORD PROGRESSIONS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FreePractiseButton" type="TextureButton" parent="Background/HBoxContainer" unique_id=1954850659]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("4_s7cqv")
+texture_pressed = ExtResource("5_dsl87")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Background/HBoxContainer/FreePractiseButton" unique_id=1146952713]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 40.0
+offset_right = 400.0
+offset_bottom = 240.0
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.92156863, 0.9372549, 1, 1)
+theme_override_fonts/normal_font = ExtResource("6_jma8o")
+theme_override_font_sizes/normal_font_size = 72
+text = "FREE PRACTISE"
+horizontal_alignment = 1
+vertical_alignment = 1

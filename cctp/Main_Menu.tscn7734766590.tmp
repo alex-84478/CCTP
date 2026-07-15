@@ -1,0 +1,604 @@
+[gd_scene format=3 uid="uid://daxp0eypd1vhx"]
+
+[ext_resource type="Script" uid="uid://b14nktxg53i3e" path="res://main_menu.gd" id="1_wrfco"]
+[ext_resource type="Texture2D" uid="uid://c0cpnfx2fb7n7" path="res://Assets/Menu/Background.png" id="2_teegn"]
+[ext_resource type="Texture2D" uid="uid://ciao3y6so5e5b" path="res://Assets/Menu/Tuner Button.png" id="3_3kq1t"]
+[ext_resource type="Texture2D" uid="uid://nlvfvc73ih76" path="res://Assets/Menu/Tuner Button Pressed.png" id="4_spy7q"]
+[ext_resource type="FontFile" uid="uid://dvxtspb2hx23y" path="res://Assets/Fonts/helvetica-light-587ebe5a59211.ttf" id="5_5nrr4"]
+[ext_resource type="Texture2D" uid="uid://ba35qiycb6sm6" path="res://Assets/Menu/Chords Button.png" id="6_3p3m7"]
+[ext_resource type="Texture2D" uid="uid://b0r7vj8m2ahfc" path="res://Assets/Menu/Chords Button Pressed.png" id="7_b3jh2"]
+[ext_resource type="Texture2D" uid="uid://bubp3q5nl5bta" path="res://Assets/Menu/Practise Button.png" id="8_a0mg5"]
+[ext_resource type="Texture2D" uid="uid://8ew1vervvavl" path="res://Assets/Menu/Practise Button Pressed.png" id="9_i5k6c"]
+[ext_resource type="Texture2D" uid="uid://cpj4x5fcrvjgp" path="res://Assets/Menu/Button.png" id="10_0l6kj"]
+[ext_resource type="Texture2D" uid="uid://bhwbfm5lj76cx" path="res://Assets/Menu/Button Pressed.png" id="11_ooaj7"]
+[ext_resource type="FontFile" uid="uid://j6qyklmlrtph" path="res://Assets/Fonts/Helvetica-Bold.ttf" id="12_oudji"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hv5cx"]
+texture = ExtResource("10_0l6kj")
+texture_margin_left = 450.0
+texture_margin_top = 180.0
+texture_margin_right = 450.0
+texture_margin_bottom = 180.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_56ax1"]
+texture = ExtResource("11_ooaj7")
+texture_margin_left = 450.0
+texture_margin_top = 180.0
+texture_margin_right = 450.0
+texture_margin_bottom = 180.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ljai8"]
+texture = ExtResource("10_0l6kj")
+texture_margin_left = 450.0
+texture_margin_top = 180.0
+texture_margin_right = 450.0
+texture_margin_bottom = 180.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ljai8"]
+bg_color = Color(0.23529412, 0.30588236, 0.6156863, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_minev"]
+bg_color = Color(0.38039216, 0.85882354, 1, 1)
+
+[node name="Main Menu" type="Control" unique_id=1549844903]
+layout_mode = 3
+anchor_right = 1.667
+anchor_bottom = 1.667
+offset_right = -1280.6401
+offset_bottom = -720.3601
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_wrfco")
+
+[node name="Background" type="TextureRect" parent="." unique_id=2091332447]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_teegn")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Background" unique_id=2081769171]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -973.0
+offset_top = -260.0
+offset_right = 973.0
+offset_bottom = 305.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_constants/separation = 125
+
+[node name="Tuner Button" type="TextureButton" parent="Background/HBoxContainer" unique_id=183736375]
+layout_mode = 2
+texture_normal = ExtResource("3_3kq1t")
+texture_pressed = ExtResource("4_spy7q")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Background/HBoxContainer/Tuner Button" unique_id=1425918910]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = 217.5
+offset_right = 400.0
+offset_bottom = 417.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_colors/default_color = Color(0.92156863, 0.9372549, 1, 1)
+theme_override_fonts/normal_font = ExtResource("5_5nrr4")
+theme_override_font_sizes/normal_font_size = 120
+text = "TUNING"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Chords Button" type="TextureButton" parent="Background/HBoxContainer" unique_id=1214489234]
+layout_mode = 2
+texture_normal = ExtResource("6_3p3m7")
+texture_pressed = ExtResource("7_b3jh2")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Background/HBoxContainer/Chords Button" unique_id=2021542239]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = 217.5
+offset_right = 400.0
+offset_bottom = 417.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_colors/default_color = Color(0.92156863, 0.9372549, 1, 1)
+theme_override_fonts/normal_font = ExtResource("5_5nrr4")
+theme_override_font_sizes/normal_font_size = 120
+text = "CHORDS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Practise Button" type="TextureButton" parent="Background/HBoxContainer" unique_id=603346931]
+layout_mode = 2
+texture_normal = ExtResource("8_a0mg5")
+texture_pressed = ExtResource("9_i5k6c")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Background/HBoxContainer/Practise Button" unique_id=710615453]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = 217.5
+offset_right = 400.0
+offset_bottom = 417.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_colors/default_color = Color(0.92156863, 0.9372549, 1, 1)
+theme_override_fonts/normal_font = ExtResource("5_5nrr4")
+theme_override_font_sizes/normal_font_size = 120
+text = "PRACTISE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Background" unique_id=552079026]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -1154.0
+offset_top = -120.0
+offset_right = 1154.0
+offset_bottom = 445.0
+grow_horizontal = 2
+scale = Vector2(0.8, 0.8)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_constants/separation = 20
+
+[node name="Settings Button" type="TextureButton" parent="Background/HBoxContainer2" unique_id=1569973208]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("10_0l6kj")
+texture_pressed = ExtResource("11_ooaj7")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Background/HBoxContainer2/Settings Button" unique_id=395533936]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 40.0
+offset_right = 400.0
+offset_bottom = 240.0
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.92156863, 0.9372549, 1, 1)
+theme_override_fonts/normal_font = ExtResource("5_5nrr4")
+theme_override_font_sizes/normal_font_size = 100
+text = "SETTINGS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Progress Button" type="Button" parent="Background/HBoxContainer2" unique_id=518032116]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/normal = SubResource("StyleBoxTexture_hv5cx")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_56ax1")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ljai8")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Background/HBoxContainer2/Progress Button" unique_id=2051489878]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 90.0
+offset_right = 400.0
+offset_bottom = 290.00012
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.38039216, 0.85882354, 1, 1)
+theme_override_fonts/normal_font = ExtResource("12_oudji")
+theme_override_font_sizes/normal_font_size = 130
+text = "PROGRESS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Account Button" type="TextureButton" parent="Background/HBoxContainer2" unique_id=1264588269]
+layout_mode = 2
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.0
+texture_normal = ExtResource("10_0l6kj")
+texture_pressed = ExtResource("11_ooaj7")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Background/HBoxContainer2/Account Button" unique_id=1706235781]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 40.0
+offset_right = 400.0
+offset_bottom = 240.0
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.92156863, 0.9372549, 1, 1)
+theme_override_fonts/normal_font = ExtResource("5_5nrr4")
+theme_override_font_sizes/normal_font_size = 100
+text = "ACCOUNT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="XPContainer" type="MarginContainer" parent="Background" unique_id=1428649945]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = -140.0
+offset_right = 575.0
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0.5, 0)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Background/XPContainer" unique_id=1949082575]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="LevelText" type="Label" parent="Background/XPContainer/VBoxContainer" unique_id=482304759]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92156863, 0.9372549, 1, 1)
+theme_override_fonts/font = ExtResource("12_oudji")
+theme_override_font_sizes/font_size = 50
+vertical_alignment = 1
+
+[node name="XPBar" type="ProgressBar" parent="Background/XPContainer/VBoxContainer" unique_id=613000159]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92156863, 0.9372549, 1, 1)
+theme_override_fonts/font = ExtResource("12_oudji")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/background = SubResource("StyleBoxFlat_ljai8")
+theme_override_styles/fill = SubResource("StyleBoxFlat_minev")
+
+[node name="XPText" type="Label" parent="Background/XPContainer/VBoxContainer" unique_id=679056123]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92156863, 0.9372549, 1, 1)
+theme_override_fonts/font = ExtResource("12_oudji")
+theme_override_font_sizes/font_size = 25
+vertical_alignment = 1
+
+[node name="ProgressPanel" type="NinePatchRect" parent="Background" unique_id=1745852178]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.00012207031
+offset_top = 10.000004
+offset_right = 0.00012207031
+offset_bottom = -120.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0)
+mouse_filter = 0
+texture = ExtResource("10_0l6kj")
+patch_margin_left = 60
+patch_margin_top = 60
+patch_margin_right = 60
+patch_margin_bottom = 60
+
+[node name="Progress Close Button" type="TextureButton" parent="Background/ProgressPanel" unique_id=1415342699]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -342.0
+offset_top = -250.0
+offset_right = 342.0
+offset_bottom = 34.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(0.5, 0.5)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.0
+texture_normal = ExtResource("10_0l6kj")
+texture_pressed = ExtResource("11_ooaj7")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Background/ProgressPanel/Progress Close Button" unique_id=445342718]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 40.0
+offset_right = 400.0
+offset_bottom = 240.0
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.92156863, 0.9372549, 1, 1)
+theme_override_fonts/normal_font = ExtResource("5_5nrr4")
+theme_override_font_sizes/normal_font_size = 100
+text = "CLOSE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Background/ProgressPanel" unique_id=832662017]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -305.0
+offset_right = 20.0
+offset_bottom = 176.00049
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+
+[node name="LevelLabel" type="Label" parent="Background/ProgressPanel/VBoxContainer" unique_id=1505532502]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_5nrr4")
+theme_override_font_sizes/font_size = 72
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TuningLabel" type="Label" parent="Background/ProgressPanel/VBoxContainer" unique_id=907484997]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_5nrr4")
+theme_override_font_sizes/font_size = 72
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ChordsLabel" type="Label" parent="Background/ProgressPanel/VBoxContainer" unique_id=1916533353]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_5nrr4")
+theme_override_font_sizes/font_size = 72
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="QuizLabel" type="Label" parent="Background/ProgressPanel/VBoxContainer" unique_id=544257538]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_5nrr4")
+theme_override_font_sizes/font_size = 72
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ProgressionLabel" type="Label" parent="Background/ProgressPanel/VBoxContainer" unique_id=2133014680]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_5nrr4")
+theme_override_font_sizes/font_size = 72
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SettingsPanel" type="NinePatchRect" parent="Background" unique_id=1092671051]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.00012207031
+offset_top = 10.000004
+offset_right = 0.00012207031
+offset_bottom = -120.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+texture = ExtResource("10_0l6kj")
+patch_margin_left = 60
+patch_margin_top = 60
+patch_margin_right = 60
+patch_margin_bottom = 60
+
+[node name="Settings Close Button" type="TextureButton" parent="Background/SettingsPanel" unique_id=623874345]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -342.0
+offset_top = -250.0
+offset_right = 342.0
+offset_bottom = 34.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(0.5, 0.5)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.0
+texture_normal = ExtResource("10_0l6kj")
+texture_pressed = ExtResource("11_ooaj7")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Background/SettingsPanel/Settings Close Button" unique_id=62513406]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 40.0
+offset_right = 400.0
+offset_bottom = 240.0
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.92156863, 0.9372549, 1, 1)
+theme_override_fonts/normal_font = ExtResource("5_5nrr4")
+theme_override_font_sizes/normal_font_size = 100
+text = "CLOSE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Background/SettingsPanel" unique_id=1849303747]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -305.0
+offset_right = 20.0
+offset_bottom = 176.00049
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+
+[node name="SettingsTitle" type="Label" parent="Background/SettingsPanel/VBoxContainer" unique_id=1756833604]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_5nrr4")
+theme_override_font_sizes/font_size = 72
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VolumeLabel" type="Label" parent="Background/SettingsPanel/VBoxContainer" unique_id=1785354744]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_5nrr4")
+theme_override_font_sizes/font_size = 72
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VolumeSlider" type="HSlider" parent="Background/SettingsPanel/VBoxContainer" unique_id=1868588266]
+layout_mode = 2
+value = 100.0
+
+[node name="VolumeValue" type="Label" parent="Background/SettingsPanel/VBoxContainer" unique_id=178002937]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_5nrr4")
+theme_override_font_sizes/font_size = 72
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AccountPanel" type="NinePatchRect" parent="Background" unique_id=1951178312]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.00012207031
+offset_top = 10.000004
+offset_right = 0.00012207031
+offset_bottom = -120.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(1, 0)
+mouse_filter = 0
+texture = ExtResource("10_0l6kj")
+patch_margin_left = 60
+patch_margin_top = 60
+patch_margin_right = 60
+patch_margin_bottom = 60
+
+[node name="Account Close Button" type="TextureButton" parent="Background/AccountPanel" unique_id=1676124778]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -342.0
+offset_top = -250.0
+offset_right = 342.0
+offset_bottom = 34.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(0.5, 0.5)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.0
+texture_normal = ExtResource("10_0l6kj")
+texture_pressed = ExtResource("11_ooaj7")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Background/AccountPanel/Account Close Button" unique_id=1043715165]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 40.0
+offset_right = 400.0
+offset_bottom = 240.0
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.92156863, 0.9372549, 1, 1)
+theme_override_fonts/normal_font = ExtResource("5_5nrr4")
+theme_override_font_sizes/normal_font_size = 100
+text = "CLOSE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Background/AccountPanel" unique_id=205863104]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -305.0
+offset_right = 20.0
+offset_bottom = 176.00049
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+
+[node name="AccountTitle" type="Label" parent="Background/AccountPanel/VBoxContainer" unique_id=1821688428]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_5nrr4")
+theme_override_font_sizes/font_size = 72
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NameLabel" type="Label" parent="Background/AccountPanel/VBoxContainer" unique_id=337638238]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_5nrr4")
+theme_override_font_sizes/font_size = 72
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NameInput" type="LineEdit" parent="Background/AccountPanel/VBoxContainer" unique_id=128816377]
+layout_mode = 2
+
+[node name="SaveNameButton" type="Button" parent="Background/AccountPanel/VBoxContainer" unique_id=435597250]
+layout_mode = 2
+
+[node name="SavedLabel" type="Label" parent="Background/AccountPanel/VBoxContainer" unique_id=593079687]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_5nrr4")
+theme_override_font_sizes/font_size = 72
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="Background/HBoxContainer/Tuner Button" to="." method="_on_tuner_button_pressed"]
+[connection signal="pressed" from="Background/HBoxContainer/Chords Button" to="." method="_on_chords_button_pressed"]
+[connection signal="pressed" from="Background/HBoxContainer/Practise Button" to="." method="_on_practise_button_pressed"]
+[connection signal="pressed" from="Background/HBoxContainer2/Settings Button" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="Background/HBoxContainer2/Progress Button" to="." method="_on_progress_button_pressed"]
+[connection signal="pressed" from="Background/HBoxContainer2/Account Button" to="." method="_on_account_button_pressed"]
+[connection signal="pressed" from="Background/ProgressPanel/Progress Close Button" to="." method="_on_progress_close_button_pressed"]
+[connection signal="pressed" from="Background/SettingsPanel/Settings Close Button" to="." method="_on_settings_close_button_pressed"]
+[connection signal="pressed" from="Background/AccountPanel/Account Close Button" to="." method="_on_account_close_button_pressed"]
